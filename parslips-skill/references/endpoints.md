@@ -297,6 +297,12 @@ what a name is replaced with under the project's aliases; `definition` is `apiex
 These answer questions about the project's components the way the editor does, so you don't
 reconstruct them by reading Java and grepping templates.
 
+A component name is looked up in `project` first, then in every open project, and must be
+unique there. When it isn't, the answer is a `reason` and not a guess: several projects have
+it (pass `project=`), or two classes in one project share the simple name in different
+packages, so the component's files can't be told apart (components are found by simple name;
+the reason names both files).
+
 ```bash
 curl -s 'http://localhost:9485/context?component=Shelf'               # before editing: the whole picture
 curl -s 'http://localhost:9485/componentApi?component=Badge'          # what <wo:Badge …> takes
