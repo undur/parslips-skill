@@ -57,6 +57,7 @@ Handing back:
 - [ ] /problems?project=NAME on each of them — no errors I introduced
 - [ ] any template I edited validates clean (/validate?component=NAME)
 - [ ] any app that was running when I started is running again
+- [ ] if I ran git commit/push/pull/checkout: /refreshGit?project=NAME for those projects (Eclipse's git badges)
 - [ ] anything I had to leave broken is named in my report
 ```
 
@@ -88,6 +89,7 @@ by the developer.
 | Edited **anything** in the project | `GET /refreshProject?project=NAME` — always, first. Check the response (below). |
 | Finished, pausing, or reporting back | `GET /refreshProject?project=NAME` for **every** project you touched, each answering `ok`, then `GET /problems?project=NAME` on them — leave the workspace settled for the human (see "Hand the workspace back settled") |
 | Edited a template (`.html`/`.wod`) | …then `GET /validate?component=NAME` — refresh makes it take effect, validate catches mistakes; they're separate |
+| Ran git: commit, push, pull, checkout, rebase | `GET /refreshGit?project=NAME` (comma-separate several) — Eclipse's git badges (ahead/behind, dirty markers, branch) otherwise keep the old state until the developer touches git in Eclipse |
 | Want to know what's running | `GET /status?app=NAME` — one entry **per launch config** of the project; read the one with `running:true` |
 | Need the app's port, framework, or readable dependencies | `GET /apps?name=NAME` — port, `runtime` (`ng`/`wo`, picks the endpoint URL form), and the dependencies whose source is open in the workspace |
 | Need a **new** project | `GET /createProject?name=NAME&template=ng-objects-app` (or `wonder-slim-app`, or `maven` for a plain library) — generates it, imports it into Eclipse, makes it launchable; add `&launch=true&waitForPort=1200` to end with a running app. **Never hand-write a project skeleton** |
