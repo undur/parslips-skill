@@ -66,6 +66,9 @@ With it, an agent editing files on disk can:
   takes effect)
 - **Read (or watch) everything the agent asked the dev server to do** — `/activity`
   as JSON for the next session, `/watch` as a live narrated page for you
+- **See every running app, and who started it** — the plugin's Running Apps view shows
+  each app's port, state and mode, whether you or an agent launched it, and recently
+  stopped apps, with open, restart, stop and edit-configuration actions
 - Know **what hot-swaps vs. what needs an app restart** — the timing traps
   (build-settled is not swap-landed) and how to recognise a swap that corrupted a
   class (restart, don't debug)

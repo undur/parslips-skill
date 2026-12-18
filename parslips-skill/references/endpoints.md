@@ -608,3 +608,9 @@ request renders the tag.
    not loaded or wrong port (Eclipse prefs).
 6. **Watch it work:** open `http://localhost:9485/watch` in a browser — a live, narrated
    feed of everything the agent asks the dev server to do.
+7. **See what's running:** the **Running Apps** view (Parsley perspective, or *Window → Show
+   View → Parsley → Running Apps*) lists every running app with its port, runtime, state and
+   run/debug mode, who started it (you, or an agent through `/launch`/`/restart`) and when an
+   agent last worked on it, with recently stopped apps below. From there the developer opens,
+   restarts, stops or edits any of them, so an app an agent started may be stopped by hand:
+   check `/status` before assuming it's still up.
