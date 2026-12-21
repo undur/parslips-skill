@@ -241,6 +241,10 @@ curl -s 'http://localhost:9485/validate?component=SearchPage&project=MyApp'
   **no open project has the component**.
 - `severity` error/warning/info; `line` 1-based; `charStart`/`charEnd` pair with
   `/openComponent`'s `offset`/`length`. Works for `.wo` bundles and standalone `.html`.
+- A warning that a component "synchronizes its bindings: if it changes 'x', pushing it back
+  … fails" matters only if that component assigns `x`. Check its source: if it only reads it,
+  leave the binding, or end it with `// VALID` (`name="$person.fullName // VALID"`) to silence
+  the warning; if it assigns it, bind a settable key. Never add `// VALID` without checking.
 
 ### `/elementApi`
 
